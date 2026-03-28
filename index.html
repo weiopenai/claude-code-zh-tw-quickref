@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code 速查表 — 繁體中文完整版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=JetBrains+Mono:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --bg2: #10131a;
+    --bg3: #161b26;
+    --border: #1e2535;
+    --border-glow: #2d3f6b;
+    --accent: #f97316;
+    --accent2: #fb923c;
+    --accent-dim: rgba(249,115,22,0.12);
+    --blue: #60a5fa;
+    --blue-dim: rgba(96,165,250,0.1);
+    --green: #34d399;
+    --green-dim: rgba(52,211,153,0.1);
+    --purple: #a78bfa;
+    --purple-dim: rgba(167,139,250,0.1);
+    --yellow: #fbbf24;
+    --yellow-dim: rgba(251,191,36,0.1);
+    --red: #f87171;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+    --mono: 'JetBrains Mono', 'Space Mono', monospace;
+    --serif: 'Noto Serif TC', serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--serif);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(249,115,22,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(249,115,22,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Glow orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb1 { width: 600px; height: 600px; background: rgba(249,115,22,0.05); top: -200px; right: -200px; }
+  .orb2 { width: 400px; height: 400px; background: rgba(96,165,250,0.04); bottom: 200px; left: -100px; }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    margin-bottom: 56px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .header-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 14px;
+    border-radius: 2px;
+    letter-spacing: 0.15em;
+    margin-bottom: 20px;
+    background: var(--accent-dim);
+  }
+
+  h1 {
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+
+  h1 .brand {
+    color: var(--accent);
+    position: relative;
+  }
+
+  h1 .brand::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+
+  .header-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .header-meta span { color: var(--green); }
+
+  /* Update banner */
+  .update-banner {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--yellow);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 48px;
+  }
+
+  .update-banner h3 {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--yellow);
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .update-banner ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .update-banner li {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    background: var(--bg2);
+    padding: 4px 10px;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+  }
+
+  .update-banner li .ver {
+    color: var(--yellow);
+    margin-right: 6px;
+  }
+
+  /* Grid layout */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+
+  .col-span-2 { grid-column: span 2; }
+  .col-span-3 { grid-column: span 3; }
+  @media (max-width: 1100px) { .col-span-3 { grid-column: span 2; } }
+  @media (max-width: 700px) { .col-span-2, .col-span-3 { grid-column: span 1; } }
+
+  /* Section card */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: var(--border-glow); }
+
+  .card-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-icon {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .card-title {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .card-body { padding: 16px 18px; }
+
+  /* Color variants */
+  .card.orange .card-header { border-left: 3px solid var(--accent); }
+  .card.orange .card-title { color: var(--accent); }
+  .card.blue .card-header { border-left: 3px solid var(--blue); }
+  .card.blue .card-title { color: var(--blue); }
+  .card.green .card-header { border-left: 3px solid var(--green); }
+  .card.green .card-title { color: var(--green); }
+  .card.purple .card-header { border-left: 3px solid var(--purple); }
+  .card.purple .card-title { color: var(--purple); }
+  .card.yellow .card-header { border-left: 3px solid var(--yellow); }
+  .card.yellow .card-title { color: var(--yellow); }
+  .card.red .card-header { border-left: 3px solid var(--red); }
+  .card.red .card-title { color: var(--red); }
+
+  /* Subsection */
+  .subsection {
+    margin-bottom: 16px;
+  }
+
+  .subsection:last-child { margin-bottom: 0; }
+
+  .subsection-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Key-value rows */
+  .kv { display: flex; flex-direction: column; gap: 5px; }
+
+  .kv-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 4px 0;
+  }
+
+  .kv-row:not(:last-child) {
+    border-bottom: 1px solid rgba(30,37,53,0.6);
+  }
+
+  .key {
+    font-family: var(--mono);
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .val {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    line-height: 1.4;
+  }
+
+  .new-badge {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 1px 5px;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+    vertical-align: middle;
+    margin-left: 4px;
+    background: var(--accent-dim);
+  }
+
+  /* kbd styling */
+  kbd {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    background: var(--bg3);
+    border: 1px solid var(--border-glow);
+    border-bottom: 2px solid var(--border-glow);
+    border-radius: 3px;
+    padding: 2px 7px;
+    white-space: nowrap;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  /* Code inline */
+  code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1px 6px;
+    color: var(--green);
+    word-break: break-all;
+  }
+
+  /* Two-column within card */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 500px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* Shortcut grid - special layout */
+  .shortcut-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+
+  .sc-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(30,37,53,0.5);
+  }
+
+  .sc-row:last-child { border-bottom: none; }
+
+  .sc-key { flex-shrink: 0; min-width: 110px; }
+
+  .sc-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.3;
+  }
+
+  /* Permission mode pills */
+  .mode-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 2px;
+    border: 1px solid;
+  }
+
+  .pill.orange { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+  .pill.blue { color: var(--blue); border-color: var(--blue); background: var(--blue-dim); }
+  .pill.green { color: var(--green); border-color: var(--green); background: var(--green-dim); }
+  .pill.purple { color: var(--purple); border-color: var(--purple); background: var(--purple-dim); }
+  .pill.yellow { color: var(--yellow); border-color: var(--yellow); background: var(--yellow-dim); }
+  .pill.red { color: var(--red); border-color: rgba(248,113,113,0.3); background: rgba(248,113,113,0.08); }
+  .pill.gray { color: var(--text-muted); border-color: var(--border); background: var(--bg3); }
+
+  /* Warning box */
+  .warn-box {
+    background: rgba(248,113,113,0.08);
+    border: 1px solid rgba(248,113,113,0.25);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--red);
+    font-family: var(--mono);
+    margin-top: 10px;
+  }
+
+  /* Slash cmd list */
+  .slash-list { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 20px; }
+  .slash-item { display: flex; align-items: baseline; gap: 8px; padding: 4px 0; border-bottom: 1px solid rgba(30,37,53,0.4); }
+  .slash-cmd { font-family: var(--mono); font-size: 12px; color: var(--blue); white-space: nowrap; flex-shrink: 0; }
+  .slash-desc { font-size: 12px; color: var(--text-dim); }
+
+  /* Env var list */
+  .env-list { display: flex; flex-direction: column; gap: 6px; }
+  .env-item { display: flex; align-items: baseline; gap: 10px; padding: 5px 0; border-bottom: 1px solid rgba(30,37,53,0.5); }
+  .env-name { font-family: var(--mono); font-size: 11px; color: var(--yellow); white-space: nowrap; flex-shrink: 0; }
+  .env-desc { font-size: 12px; color: var(--text-dim); }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+  }
+
+  footer p {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* Section dividers */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin: 36px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Tip box */
+  .tip-box {
+    background: var(--green-dim);
+    border: 1px solid rgba(52,211,153,0.2);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--green);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
+  .highlight-row {
+    background: rgba(249,115,22,0.06);
+    border-radius: 3px;
+    padding: 4px 8px;
+    margin: 2px 0;
+  }
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <div class="header-badge">繁體中文完整版 · v2.1.86</div>
+    <h1><span class="brand">Claude Code</span><br>速查表</h1>
+    <p class="header-meta">完整指令參考 · 最後更新 <span>2026 年 3 月 28 日</span></p>
+  </header>
+
+  <!-- 最新變更 -->
+  <div class="update-banner">
+    <h3>📋 最新版本變更</h3>
+    <ul>
+      <li><span class="ver">v2.1.85</span> Hooks 新增條件式 <code>if</code> 欄位（permission rule 語法）</li>
+      <li><span class="ver">v2.1.85</span> MCP <code>headersHelper</code> 注入 SERVER_NAME + SERVER_URL 環境變數</li>
+      <li><span class="ver">v2.1.86</span> 排除 Jujutsu + Sapling VCS 目錄於 grep/自動補全</li>
+      <li><span class="ver">v2.1.86</span> Read tool 精簡格式 + 去除重複讀取</li>
+      <li><span class="ver">v2.1.86</span> <code>/skills</code> 改為字母排序，說明文字上限 250 字</li>
+      <li><span class="ver">v2.1.86</span> Memory 檔案名稱可點擊（顯示在「已儲存 N 條記憶」提示中）</li>
+    </ul>
+  </div>
+
+  <!-- 主網格 -->
+  <div class="grid">
+
+    <!-- ⌨️ 鍵盤快捷鍵 -->
+    <div class="card orange col-span-2">
+      <div class="card-header">
+        <span class="card-icon">⌨️</span>
+        <span class="card-title">鍵盤快捷鍵</span>
+      </div>
+      <div class="card-body">
+        <div class="two-col">
+          <div>
+            <div class="subsection-title">一般控制</div>
+            <div class="shortcut-grid">
+              <div class="sc-row"><span class="sc-key"><kbd>Ctrl</kbd>+<kbd>C</kbd></span><span class="sc-desc">取消輸入 / 停止生成</span></div>
+              <div class="sc-row"><span class="sc-key"><kbd>Ctrl</kbd>+<kbd>D</kbd></span><span class="sc-desc">退出 session</span></div>
+              <div class="sc-row"><span class="sc-key"><kbd>Ctrl</kbd>+<kbd>L</kbd></span><span class="sc-desc">清除畫面</span></div>
+              <div class="sc-row"><span class="sc-key"><kbd>Ctrl</kbd>+<kbd>O</kbd></span><span class="sc-desc">切換詳細/逐字稿模式</span></div>
+              <div class="sc-row"><span class="sc-key"><kbd>Ctrl</kbd>+<kbd>R</kbd></span><span class="sc-desc">反向搜尋歷史</span></div>
+              <div class="sc-row"><span class="sc-key"><kbd>Ctrl</kbd>+<kbd>G</kbd></span><span class="sc-desc">在編輯器開啟提示</span></div>
+              <div class="sc-row"><span class="sc-key"><kbd>Ctrl</kbd>+<kbd>X</kbd><kbd>E</kbd></span><span class="sc-desc">在編輯器開啟（別名）<span class="new-badge">NEW</span></span></div>
+              <div class="sc-row"><span class="sc-key"><kbd>Ctrl</kbd>+<kbd>B</kbd></span><span class="sc-desc">在背景執行任務</span></div>
+              <div class="sc-row"><span class="sc-key"><kbd>Ctrl</kbd>+<kbd>T</kbd></span><span class="sc-desc">切換任務清單</span></div>
+              <div class="sc-row"><span class="sc-key"><kbd>Ctrl</kbd>+<kbd>V</kbd></span><span class="sc-desc">貼上圖片<span class="new-badge">NEW</span></span></div>
+              <div class="sc-row"><span class="sc-key"><kbd>Ctrl</kbd>+<kbd>X</kbd><kbd>K</kbd></span><span class="sc-desc">終止背景 agents<span class="new-badge">NEW</span></span></div>
+              <div class="sc-row"><span class="sc-key"><kbd>Esc</kbd><kbd>Esc</kbd></span><span class="sc-desc">倒回或摘要</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="subsection-title">模式切換 / 輸入前綴</div>
+            <div class="shortcut-grid">
+              <div class="sc-row"><span class="sc-key"><kbd>Shift</kbd>+<kbd>Tab</kbd></span><span class="sc-desc">循環切換授權模式</span></div>
+              <div class="sc-row"><span class="sc-key"><kbd>Alt</kbd>+<kbd>P</kbd></span><span class="sc-desc">切換模型</span></div>
+              <div class="sc-row"><span class="sc-key"><kbd>Alt</kbd>+<kbd>T</kbd></span><span class="sc-desc">切換思考模式</span></div>
+              <div class="sc-row"><span class="sc-key"><kbd>Alt</kbd>+<kbd>O</kbd></span><span class="sc-desc">切換快速模式<span class="new-badge">NEW</span></span></div>
+              <div class="sc-row"><span class="sc-key"><kbd>\</kbd>+<kbd>Enter</kbd></span><span class="sc-desc">快速換行</span></div>
+              <div class="sc-row"><span class="sc-key"><kbd>Ctrl</kbd>+<kbd>J</kbd></span><span class="sc-desc">換行（控制序列）</span></div>
+            </div>
+            <div style="margin-top:14px;">
+              <div class="subsection-title">輸入前綴</div>
+              <div class="kv">
+                <div class="kv-row"><span class="key" style="color:var(--accent)">/</span><span class="val">Slash 指令</span></div>
+                <div class="kv-row"><span class="key" style="color:var(--accent)">!</span><span class="val">直接執行 bash</span></div>
+                <div class="kv-row"><span class="key" style="color:var(--accent)">@</span><span class="val">提及檔案 + 自動補全</span></div>
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              <div class="subsection-title">Session 選擇器</div>
+              <div class="kv">
+                <div class="kv-row"><span class="key" style="color:var(--blue)">↑↓</span><span class="val">上下導航</span></div>
+                <div class="kv-row"><span class="key" style="color:var(--blue)">←→</span><span class="val">展開/收合</span></div>
+                <div class="kv-row"><span class="key" style="color:var(--blue)">P</span><span class="val">預覽</span></div>
+                <div class="kv-row"><span class="key" style="color:var(--blue)">R</span><span class="val">重新命名</span></div>
+                <div class="kv-row"><span class="key" style="color:var(--blue)">/ </span><span class="val">搜尋　 <span style="color:var(--text-muted)">A=全部專案　B=當前分支</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🔌 MCP 伺服器 -->
+    <div class="card blue">
+      <div class="card-header">
+        <span class="card-icon">🔌</span>
+        <span class="card-title">MCP 伺服器</span>
+      </div>
+      <div class="card-body">
+        <div class="subsection">
+          <div class="subsection-title">新增伺服器（transport 類型）</div>
+          <div class="kv">
+            <div class="kv-row"><code>--transport http</code><span class="val">遠端 HTTP（推薦）</span></div>
+            <div class="kv-row"><code>--transport stdio</code><span class="val">本地行程</span></div>
+            <div class="kv-row"><code>--transport sse</code><span class="val">遠端 SSE</span></div>
+          </div>
+        </div>
+        <div class="subsection">
+          <div class="subsection-title">設定範圍</div>
+          <div class="kv">
+            <div class="kv-row"><span class="key" style="color:var(--blue)">Local</span><span class="val"><code>~/.claude.json</code>（僅限自己）</span></div>
+            <div class="kv-row"><span class="key" style="color:var(--blue)">Project</span><span class="val"><code>.mcp.json</code>（共享/版控）</span></div>
+            <div class="kv-row"><span class="key" style="color:var(--blue)">User</span><span class="val"><code>~/.claude.json</code>（全域）</span></div>
+          </div>
+        </div>
+        <div class="subsection">
+          <div class="subsection-title">管理指令</div>
+          <div class="kv">
+            <div class="kv-row"><code>/mcp</code><span class="val">互動式管理 UI</span></div>
+            <div class="kv-row"><code>claude mcp list</code><span class="val">列出所有伺服器</span></div>
+            <div class="kv-row"><code>claude mcp serve</code><span class="val">將 CC 作為 MCP 伺服器</span></div>
+          </div>
+        </div>
+        <div class="tip-box">💡 Elicitation：伺服器可在任務執行中途向用戶請求輸入 <span class="new-badge">NEW</span></div>
+      </div>
+    </div>
+
+    <!-- 📁 記憶體與檔案 -->
+    <div class="card green col-span-2">
+      <div class="card-header">
+        <span class="card-icon">📁</span>
+        <span class="card-title">記憶體與檔案</span>
+      </div>
+      <div class="card-body">
+        <div class="two-col">
+          <div>
+            <div class="subsection-title">CLAUDE.md 載入位置（優先順序）</div>
+            <div class="kv">
+              <div class="kv-row highlight-row"><code>./CLAUDE.md</code><span class="val">專案層（團隊共享）</span></div>
+              <div class="kv-row"><code>~/.claude/CLAUDE.md</code><span class="val">個人層（跨所有專案）</span></div>
+              <div class="kv-row"><code>/etc/claude-code/</code><span class="val">組織層（Managed 政策）</span></div>
+            </div>
+            <div style="margin-top:12px;">
+              <div class="subsection-title">規則與匯入</div>
+              <div class="kv">
+                <div class="kv-row"><code>.claude/rules/*.md</code><span class="val">專案規則</span></div>
+                <div class="kv-row"><code>~/.claude/rules/*.md</code><span class="val">使用者規則</span></div>
+                <div class="kv-row"><code>paths: frontmatter</code><span class="val">特定路徑規則</span></div>
+                <div class="kv-row"><code>@path/to/file</code><span class="val">在 CLAUDE.md 中匯入</span></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="subsection-title">Auto Memory（自動記憶）</div>
+            <div class="kv">
+              <div class="kv-row"><code>~/.claude/projects/&lt;proj&gt;/memory/</code><span class="val">儲存位置</span></div>
+              <div class="kv-row"><span class="key" style="color:var(--green)">上限</span><span class="val">25KB / 200 行</span></div>
+              <div class="kv-row"><span class="key" style="color:var(--green)">檔案</span><span class="val">MEMORY.md + 主題分檔，自動載入</span></div>
+            </div>
+            <div class="tip-box" style="margin-top:12px;">💡 CLAUDE.md 在 <code>/compact</code> 壓縮時不會被清除，永久保留！</div>
+            <div style="margin-top:12px;">
+              <div class="subsection-title">設定檔位置</div>
+              <div class="kv">
+                <div class="kv-row"><code>~/.claude/settings.json</code><span class="val">使用者設定</span></div>
+                <div class="kv-row"><code>.claude/settings.json</code><span class="val">專案設定（共享）</span></div>
+                <div class="kv-row"><code>.claude/settings.local.json</code><span class="val">本地專屬設定</span></div>
+                <div class="kv-row"><code>~/.claude.json</code><span class="val">OAuth、MCP、狀態</span></div>
+                <div class="kv-row"><code>managed-settings.d/</code><span class="val">拼接式政策片段<span class="new-badge">NEW</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⚡ Slash 指令 -->
+    <div class="card purple col-span-3">
+      <div class="card-header">
+        <span class="card-icon">⚡</span>
+        <span class="card-title">Slash 指令（/）完整清單</span>
+      </div>
+      <div class="card-body">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+          <div>
+            <div class="subsection-title">Session 管理</div>
+            <div class="slash-list" style="grid-template-columns:1fr;">
+              <div class="slash-item"><span class="slash-cmd">/clear</span><span class="slash-desc">清除對話</span></div>
+              <div class="slash-item"><span class="slash-cmd">/compact [focus]</span><span class="slash-desc">壓縮 context（可指定焦點）</span></div>
+              <div class="slash-item"><span class="slash-cmd">/resume</span><span class="slash-desc">恢復/切換 session</span></div>
+              <div class="slash-item"><span class="slash-cmd">/rename [name]</span><span class="slash-desc">命名當前 session</span></div>
+              <div class="slash-item"><span class="slash-cmd">/branch [name]</span><span class="slash-desc">分支對話（/fork 為別名）</span></div>
+              <div class="slash-item"><span class="slash-cmd">/cost</span><span class="slash-desc">查看 token 用量統計</span></div>
+              <div class="slash-item"><span class="slash-cmd">/context</span><span class="slash-desc">可視化 context 使用量</span></div>
+              <div class="slash-item"><span class="slash-cmd">/diff</span><span class="slash-desc">互動式差異比對</span></div>
+              <div class="slash-item"><span class="slash-cmd">/copy [N]</span><span class="slash-desc">複製最後（或第 N 個）回應</span></div>
+              <div class="slash-item"><span class="slash-cmd">/rewind</span><span class="slash-desc">倒回對話 / 程式碼檢查點</span></div>
+              <div class="slash-item"><span class="slash-cmd">/export</span><span class="slash-desc">匯出對話</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="subsection-title">設定與工具</div>
+            <div class="slash-list" style="grid-template-columns:1fr;">
+              <div class="slash-item"><span class="slash-cmd">/config</span><span class="slash-desc">開啟設定</span></div>
+              <div class="slash-item"><span class="slash-cmd">/model [model]</span><span class="slash-desc">切換模型（←→ 調整 effort）</span></div>
+              <div class="slash-item"><span class="slash-cmd">/fast [on|off]</span><span class="slash-desc">切換快速模式</span></div>
+              <div class="slash-item"><span class="slash-cmd">/vim</span><span class="slash-desc">切換 vim 模式</span></div>
+              <div class="slash-item"><span class="slash-cmd">/theme</span><span class="slash-desc">更換色彩主題</span></div>
+              <div class="slash-item"><span class="slash-cmd">/permissions</span><span class="slash-desc">查看/更新授權設定</span></div>
+              <div class="slash-item"><span class="slash-cmd">/effort [level]</span><span class="slash-desc">設定努力程度<span class="new-badge">NEW</span></span></div>
+              <div class="slash-item"><span class="slash-cmd">/init</span><span class="slash-desc">建立 CLAUDE.md</span></div>
+              <div class="slash-item"><span class="slash-cmd">/memory</span><span class="slash-desc">編輯 CLAUDE.md 檔案</span></div>
+              <div class="slash-item"><span class="slash-cmd">/mcp</span><span class="slash-desc">管理 MCP 伺服器</span></div>
+              <div class="slash-item"><span class="slash-cmd">/hooks</span><span class="slash-desc">管理 hooks</span></div>
+              <div class="slash-item"><span class="slash-cmd">/skills</span><span class="slash-desc">列出可用 skills</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="subsection-title">特殊功能</div>
+            <div class="slash-list" style="grid-template-columns:1fr;">
+              <div class="slash-item"><span class="slash-cmd">/btw &lt;問題&gt;</span><span class="slash-desc">側邊提問（不消耗 context）</span></div>
+              <div class="slash-item"><span class="slash-cmd">/plan [desc]</span><span class="slash-desc">規劃模式（+ 自動啟動）</span></div>
+              <div class="slash-item"><span class="slash-cmd">/loop [interval]</span><span class="slash-desc">排程定期任務</span></div>
+              <div class="slash-item"><span class="slash-cmd">/voice</span><span class="slash-desc">按住說話語音模式（20 語言）</span></div>
+              <div class="slash-item"><span class="slash-cmd">/doctor</span><span class="slash-desc">診斷安裝問題</span></div>
+              <div class="slash-item"><span class="slash-cmd">/pr-comments [PR]</span><span class="slash-desc">抓取 GitHub PR 評論</span></div>
+              <div class="slash-item"><span class="slash-cmd">/remote-control</span><span class="slash-desc">橋接至 claude.ai/code<span class="new-badge">NEW</span></span></div>
+              <div class="slash-item"><span class="slash-cmd">/schedule</span><span class="slash-desc">雲端排程任務</span></div>
+              <div class="slash-item"><span class="slash-cmd">/security-review</span><span class="slash-desc">安全性分析</span></div>
+              <div class="slash-item"><span class="slash-cmd">/insights</span><span class="slash-desc">分析 session 報告</span></div>
+              <div class="slash-item"><span class="slash-cmd">/desktop</span><span class="slash-desc">在 Desktop app 繼續</span></div>
+              <div class="slash-item"><span class="slash-cmd">/stickers</span><span class="slash-desc">訂購貼紙 🎉</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🔧 Skills & Agents -->
+    <div class="card yellow col-span-2">
+      <div class="card-header">
+        <span class="card-icon">🔧</span>
+        <span class="card-title">Skills 與 Agents</span>
+      </div>
+      <div class="card-body">
+        <div class="two-col">
+          <div>
+            <div class="subsection-title">內建 Skills</div>
+            <div class="kv">
+              <div class="kv-row"><code>/simplify</code><span class="val">程式碼審查（3 個平行 agents）</span></div>
+              <div class="kv-row"><code>/batch</code><span class="val">大規模平行修改（5~30 worktrees）</span></div>
+              <div class="kv-row"><code>/debug [desc]</code><span class="val">從 debug log 排查問題</span></div>
+              <div class="kv-row"><code>/loop [interval]</code><span class="val">定期排程任務</span></div>
+              <div class="kv-row"><code>/claude-api</code><span class="val">載入 API + SDK 參考文件</span></div>
+            </div>
+            <div style="margin-top:14px;">
+              <div class="subsection-title">自訂 Skill 存放位置</div>
+              <div class="kv">
+                <div class="kv-row highlight-row"><code>.claude/skills/&lt;n&gt;/</code><span class="val">專案 skill</span></div>
+                <div class="kv-row highlight-row"><code>~/.claude/skills/&lt;n&gt;/</code><span class="val">個人 skill（全域）</span></div>
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              <div class="subsection-title">Skill Frontmatter 欄位</div>
+              <div class="kv">
+                <div class="kv-row"><code>description</code><span class="val">自動觸發描述</span></div>
+                <div class="kv-row"><code>allowed-tools</code><span class="val">跳過授權提示</span></div>
+                <div class="kv-row"><code>model</code><span class="val">覆蓋使用模型</span></div>
+                <div class="kv-row"><code>effort</code><span class="val">覆蓋努力程度<span class="new-badge">NEW</span></span></div>
+                <div class="kv-row"><code>context: fork</code><span class="val">在 subagent 中執行</span></div>
+                <div class="kv-row"><code>$ARGUMENTS</code><span class="val">使用者輸入佔位符</span></div>
+                <div class="kv-row"><code>${CLAUDE_SKILL_DIR}</code><span class="val">Skill 自身目錄路徑</span></div>
+                <div class="kv-row"><code>!`cmd`</code><span class="val">動態注入 context</span></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="subsection-title">內建 Agents</div>
+            <div class="kv">
+              <div class="kv-row"><span class="key" style="color:var(--yellow)">Explore</span><span class="val">快速唯讀（Haiku）</span></div>
+              <div class="kv-row"><span class="key" style="color:var(--yellow)">Plan</span><span class="val">規劃模式研究</span></div>
+              <div class="kv-row"><span class="key" style="color:var(--yellow)">General</span><span class="val">完整工具、複雜任務</span></div>
+              <div class="kv-row"><span class="key" style="color:var(--yellow)">Bash</span><span class="val">終端機獨立 context</span></div>
+            </div>
+            <div style="margin-top:14px;">
+              <div class="subsection-title">Agent Frontmatter 欄位</div>
+              <div class="kv">
+                <div class="kv-row"><code>permissionMode</code><span class="val">default / acceptEdits / plan / dontAsk / bypass</span></div>
+                <div class="kv-row"><code>isolation: worktree</code><span class="val">在 git worktree 中執行</span></div>
+                <div class="kv-row"><code>memory: user|project</code><span class="val">持久化記憶</span></div>
+                <div class="kv-row"><code>background: true</code><span class="val">背景執行任務</span></div>
+                <div class="kv-row"><code>maxTurns</code><span class="val">限制代理最大輪次</span></div>
+                <div class="kv-row"><code>initialPrompt</code><span class="val">自動提交第一輪提示<span class="new-badge">NEW</span></span></div>
+                <div class="kv-row"><code>SendMessage</code><span class="val">恢復 agents（取代 resume）<span class="new-badge">NEW</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🧠 工作流程 -->
+    <div class="card orange">
+      <div class="card-header">
+        <span class="card-icon">🧠</span>
+        <span class="card-title">工作流程與技巧</span>
+      </div>
+      <div class="card-body">
+        <div class="subsection">
+          <div class="subsection-title">規劃模式</div>
+          <div class="kv">
+            <div class="kv-row"><kbd>Shift</kbd>+<kbd>Tab</kbd><span class="val">Normal → Auto-Accept → Plan 循環</span></div>
+            <div class="kv-row"><code>--permission-mode plan</code><span class="val">啟動時進入規劃模式</span></div>
+          </div>
+        </div>
+        <div class="subsection">
+          <div class="subsection-title">思考與努力程度</div>
+          <div class="kv">
+            <div class="kv-row"><kbd>Alt</kbd>+<kbd>T</kbd><span class="val">切換思考模式</span></div>
+            <div class="kv-row"><code>"ultrathink"</code><span class="val">當前輪次最大努力</span></div>
+            <div class="kv-row"><kbd>Ctrl</kbd>+<kbd>O</kbd><span class="val">查看思考過程（詳細模式）</span></div>
+          </div>
+          <div class="mode-pills" style="margin-top:8px;">
+            <span class="pill gray">○ low</span>
+            <span class="pill blue">◐ medium</span>
+            <span class="pill purple">● high</span>
+            <span class="pill yellow">★ max</span>
+          </div>
+        </div>
+        <div class="subsection">
+          <div class="subsection-title">Git Worktrees</div>
+          <div class="kv">
+            <div class="kv-row"><code>--worktree name</code><span class="val">為功能建立隔離分支</span></div>
+            <div class="kv-row"><code>isolation: worktree</code><span class="val">Agent 在自己的 worktree 中</span></div>
+            <div class="kv-row"><code>sparsePaths</code><span class="val">只 checkout 需要的目錄<span class="new-badge">NEW</span></span></div>
+            <div class="kv-row"><code>/batch</code><span class="val">自動建立 worktrees</span></div>
+          </div>
+        </div>
+        <div class="subsection">
+          <div class="subsection-title">Context 管理</div>
+          <div class="kv">
+            <div class="kv-row"><code>/context</code><span class="val">使用量 + 優化建議</span></div>
+            <div class="kv-row"><code>/compact [focus]</code><span class="val">聚焦壓縮</span></div>
+            <div class="kv-row"><span class="key" style="color:var(--accent)">自動壓縮</span><span class="val">約 95% 容量時觸發</span></div>
+            <div class="kv-row"><span class="key" style="color:var(--accent)">1M context</span><span class="val">Opus 4.6（Max/Team/Ent）</span></div>
+          </div>
+        </div>
+        <div class="subsection">
+          <div class="subsection-title">Session 進階技巧</div>
+          <div class="kv">
+            <div class="kv-row"><code>claude -c</code><span class="val">繼續上次對話</span></div>
+            <div class="kv-row"><code>claude -r "name"</code><span class="val">按名稱恢復 session</span></div>
+            <div class="kv-row"><code>/btw question</code><span class="val">側邊提問，不佔 context</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🖥️ CLI 指令與旗標 -->
+    <div class="card blue col-span-2">
+      <div class="card-header">
+        <span class="card-icon">🖥️</span>
+        <span class="card-title">CLI 指令與旗標</span>
+      </div>
+      <div class="card-body">
+        <div class="two-col">
+          <div>
+            <div class="subsection-title">核心指令</div>
+            <div class="kv">
+              <div class="kv-row"><code>claude</code><span class="val">互動模式</span></div>
+              <div class="kv-row"><code>claude "問題"</code><span class="val">帶提示啟動</span></div>
+              <div class="kv-row"><code>claude -p "問題"</code><span class="val">無互動（headless）模式</span></div>
+              <div class="kv-row"><code>claude -c</code><span class="val">繼續上次對話</span></div>
+              <div class="kv-row"><code>claude -r "名稱"</code><span class="val">按名稱恢復</span></div>
+              <div class="kv-row"><code>claude update</code><span class="val">更新 Claude Code</span></div>
+              <div class="kv-row"><code>cat file | claude -p</code><span class="val">管道輸入</span></div>
+            </div>
+            <div style="margin-top:14px;">
+              <div class="subsection-title">授權模式（Permission Mode）</div>
+              <div class="mode-pills">
+                <span class="pill green">default</span>
+                <span class="pill blue">acceptEdits</span>
+                <span class="pill yellow">plan</span>
+                <span class="pill gray">dontAsk</span>
+                <span class="pill purple">bypassPermissions</span>
+              </div>
+              <div class="warn-box">⚠️ --dangerously-skip-permissions 跳過所有提示，請謹慎使用</div>
+            </div>
+          </div>
+          <div>
+            <div class="subsection-title">關鍵旗標</div>
+            <div class="kv">
+              <div class="kv-row"><code>--model</code><span class="val">指定模型</span></div>
+              <div class="kv-row"><code>-w</code><span class="val">Git worktree</span></div>
+              <div class="kv-row"><code>-n / --name</code><span class="val">Session 名稱</span></div>
+              <div class="kv-row"><code>--add-dir</code><span class="val">新增工作目錄</span></div>
+              <div class="kv-row"><code>--agent</code><span class="val">使用 agent</span></div>
+              <div class="kv-row"><code>--allowedTools</code><span class="val">預先核准工具</span></div>
+              <div class="kv-row"><code>--output-format json</code><span class="val">結構化輸出</span></div>
+              <div class="kv-row"><code>--json-schema</code><span class="val">結構化 schema</span></div>
+              <div class="kv-row"><code>--max-turns</code><span class="val">限制輪次</span></div>
+              <div class="kv-row"><code>--max-budget-usd 5</code><span class="val">費用上限</span></div>
+              <div class="kv-row"><code>--verbose</code><span class="val">詳細輸出</span></div>
+              <div class="kv-row"><code>--bare</code><span class="val">最小 headless（無 hooks/LSP）<span class="new-badge">NEW</span></span></div>
+              <div class="kv-row"><code>--channels</code><span class="val">授權轉發 / MCP push<span class="new-badge">NEW</span></span></div>
+              <div class="kv-row"><code>--remote</code><span class="val">Web session</span></div>
+              <div class="kv-row"><code>--effort</code><span class="val">low / medium / high / max / auto</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⚙️ 環境變數 -->
+    <div class="card green col-span-3">
+      <div class="card-header">
+        <span class="card-icon">⚙️</span>
+        <span class="card-title">環境變數與關鍵設定</span>
+      </div>
+      <div class="card-body">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+          <div>
+            <div class="subsection-title">必要環境變數</div>
+            <div class="env-list">
+              <div class="env-item"><span class="env-name">ANTHROPIC_API_KEY</span><span class="env-desc">API 金鑰</span></div>
+              <div class="env-item"><span class="env-name">ANTHROPIC_MODEL</span><span class="env-desc">指定使用模型</span></div>
+              <div class="env-item"><span class="env-name">CLAUDE_CODE_EFFORT_LEVEL</span><span class="env-desc">low / medium / high / max / auto</span></div>
+              <div class="env-item"><span class="env-name">MAX_THINKING_TOKENS</span><span class="env-desc">0 = 關閉思考</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="subsection-title">進階環境變數</div>
+            <div class="env-list">
+              <div class="env-item"><span class="env-name">ANTHROPIC_CUSTOM_MODEL_OPTION</span><span class="env-desc">自訂 /model 選項</span></div>
+              <div class="env-item"><span class="env-name">CLAUDE_CODE_PLUGIN_SEED_DIR</span><span class="env-desc">多個 plugin seed 目錄</span></div>
+              <div class="env-item"><span class="env-name">CLAUDE_CODE_SUBPROCESS_ENV_SCRUB</span><span class="env-desc">從子行程移除憑證</span></div>
+              <div class="env-item"><span class="env-name">CLAUDECODE</span><span class="env-desc">偵測 CC shell（=1）</span></div>
+              <div class="env-item"><span class="env-name">CLAUDE_CODE_MAX_OUTPUT_TOKENS</span><span class="env-desc">預設 32K</span></div>
+              <div class="env-item"><span class="env-name">CLAUDE_CODE_DISABLE_CRON</span><span class="env-desc">停用 cron</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="subsection-title">關鍵設定 Key</div>
+            <div class="env-list">
+              <div class="env-item"><span class="env-name">modelOverrides</span><span class="env-desc">將模型選擇器對映至自訂 ID</span></div>
+              <div class="env-item"><span class="env-name">autoMemoryDirectory</span><span class="env-desc">自訂記憶體目錄</span></div>
+              <div class="env-item"><span class="env-name">worktree.sparsePaths</span><span class="env-desc">Sparse checkout 目錄<span class="new-badge">NEW</span></span></div>
+              <div class="env-item"><span class="env-name">sandbox.failIfUnavailable</span><span class="env-desc">沙盒不可用時退出</span></div>
+              <div class="env-item"><span class="env-name">hooks: if</span><span class="env-desc">條件式 hooks<span class="new-badge">NEW</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SDK / 無頭模式 -->
+    <div class="card purple">
+      <div class="card-header">
+        <span class="card-icon">🤖</span>
+        <span class="card-title">SDK / 無頭模式</span>
+      </div>
+      <div class="card-body">
+        <div class="subsection">
+          <div class="subsection-title">常用指令</div>
+          <div class="kv">
+            <div class="kv-row"><code>claude -p "查詢"</code><span class="val">無互動模式</span></div>
+            <div class="kv-row"><code>--output-format json</code><span class="val">結構化輸出</span></div>
+            <div class="kv-row"><code>--max-budget-usd 5</code><span class="val">費用上限</span></div>
+            <div class="kv-row"><code>cat file | claude -p</code><span class="val">管道輸入</span></div>
+          </div>
+        </div>
+        <div class="subsection">
+          <div class="subsection-title">排程與遠端</div>
+          <div class="kv">
+            <div class="kv-row"><code>/loop 5m msg</code><span class="val">定期任務</span></div>
+            <div class="kv-row"><code>/rc</code><span class="val">遠端控制</span></div>
+            <div class="kv-row"><code>--remote</code><span class="val">在 claude.ai 開啟 web session</span></div>
+          </div>
+        </div>
+        <div class="subsection">
+          <div class="subsection-title">Transcript 模式（Ctrl+O）</div>
+          <div class="kv">
+            <div class="kv-row"><code>/</code><span class="val">搜尋逐字稿<span class="new-badge">NEW</span></span></div>
+            <div class="kv-row"><kbd>N</kbd> / <kbd>⇧N</kbd><span class="val">下一個/上一個符合</span></div>
+            <div class="kv-row"><kbd>Ctrl</kbd>+<kbd>E</kbd><span class="val">切換顯示全部</span></div>
+            <div class="kv-row"><kbd>Q</kbd> / <kbd>Esc</kbd><span class="val">退出逐字稿模式</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 語音模式 -->
+    <div class="card green">
+      <div class="card-header">
+        <span class="card-icon">🎙️</span>
+        <span class="card-title">語音模式</span>
+      </div>
+      <div class="card-body">
+        <div class="subsection">
+          <div class="subsection-title">啟用方式</div>
+          <div class="kv">
+            <div class="kv-row"><code>/voice</code><span class="val">啟用按住說話模式</span></div>
+            <div class="kv-row"><kbd>Space</kbd>（按住）<span class="val">錄音，放開後傳送</span></div>
+          </div>
+        </div>
+        <div class="subsection">
+          <div class="subsection-title">支援語言（共 20 種）</div>
+          <div class="mode-pills">
+            <span class="pill blue">中文</span>
+            <span class="pill blue">英文</span>
+            <span class="pill gray">西班牙文</span>
+            <span class="pill gray">法文</span>
+            <span class="pill gray">德文</span>
+            <span class="pill gray">捷克文</span>
+            <span class="pill gray">波蘭文</span>
+            <span class="pill gray">日文</span>
+            <span class="pill gray">韓文</span>
+            <span class="pill gray">...等 20 種</span>
+          </div>
+        </div>
+        <div class="tip-box" style="margin-top:12px;">💡 搭配 <code>/loop</code> 可建立語音觸發的定期任務</div>
+      </div>
+    </div>
+
+  </div><!-- end grid -->
+
+  <footer>
+    <p>繁體中文版 · 原版由 <a href="https://x.com/phasE89">@phasE89</a> 製作 · 翻譯整理 Claude Code v2.1.86</p>
+    <p style="margin-top:8px;font-size:11px;">原始來源：<a href="https://cc.storyfox.cz/">cc.storyfox.cz</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
